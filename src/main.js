@@ -1,7 +1,7 @@
 import "./styles.css";
 import {
   detectPage, warpPerspective, enhance, guessMode, rotateCanvas, loadImageFile,
-  orderCorners, isConvex, polygonArea, makeCanvas,
+  isConvex, polygonArea, makeCanvas,
 } from "./scan.js";
 import { buildPdf, canvasToJpeg } from "./pdf.js";
 
@@ -43,7 +43,7 @@ function applyView(view) {
   const tool = view === "tool";
   landingEl.hidden = tool;
   appEl.hidden = !tool;
-  document.title = tool ? "Folio workspace: lecture photos to PDF" : "Folio: lecture photos to one clean PDF";
+  document.title = tool ? "Folio workspace - Lecture photos to PDF" : "Folio - Lecture photos to one PDF";
 }
 
 function routeFromHash() {
@@ -76,7 +76,6 @@ function goHome() {
 $$("[data-open-tool]").forEach((el) =>
   el.addEventListener("click", (e) => {
     e.preventDefault();
-    closeMenu();
     openTool();
   })
 );
@@ -94,19 +93,6 @@ $$("[data-home]").forEach((el) =>
   })
 );
 window.addEventListener("popstate", routeFromHash);
-
-const nav = $("#lp-nav");
-const menuBtn = $("#lp-menu-btn");
-function closeMenu() {
-  nav.classList.remove("open");
-  menuBtn.setAttribute("aria-expanded", "false");
-}
-menuBtn.addEventListener("click", () => {
-  const open = !nav.classList.contains("open");
-  nav.classList.toggle("open", open);
-  menuBtn.setAttribute("aria-expanded", String(open));
-});
-$$("#lp-nav a:not([data-open-tool])").forEach((a) => a.addEventListener("click", closeMenu));
 
 /* ------------------------------ helpers ------------------------------ */
 
@@ -229,14 +215,14 @@ async function addFiles(fileList) {
 }
 
 const SAMPLE_FILES = [
-  "lecture-photo-3-whiteboard.jpg",
-  "lecture-photo-1-notebook.jpg",
-  "lecture-photo-4-whiteboard.jpg",
-  "lecture-photo-2-chalkboard.jpg",
+  "mee-203-thermodynamics.jpg",
+  "mee-205-chalkboard.jpg",
+  "mee-201-mechanics.jpg",
+  "mth-201-laplace.jpg",
 ];
 
 async function loadSamples() {
-  showBusy("Loading sample photos...");
+  showBusy("Loading MEE 203 sample photos...");
   const files = [];
   for (const name of SAMPLE_FILES) {
     const res = await fetch("./samples/" + name);
@@ -280,6 +266,24 @@ window.addEventListener("drop", async (e) => {
   if (e.dataTransfer.files.length) await addFiles(e.dataTransfer.files);
 });
 
+/* ------------------------------ PDF settings drawer ------------------------------ */
+
+const pdfSettingsBtn = $("#btn-pdf-settings");
+const pdfDrawer = $("#pdf-drawer");
+
+function setDrawer(open) {
+  pdfDrawer.hidden = !open;
+  pdfSettingsBtn.setAttribute("aria-expanded", String(open));
+}
+
+pdfSettingsBtn.addEventListener("click", () => {
+  setDrawer(pdfDrawer.hidden);
+});
+
+$("#btn-dismiss-result").addEventListener("click", () => {
+  $("#result").hidden = true;
+});
+
 /* ------------------------------ rendering ------------------------------ */
 
 function showEditor() {
@@ -287,6 +291,9 @@ function showEditor() {
   $("#drop").hidden = has;
   $("#editor").hidden = !has;
   $("#btn-add-top").hidden = !has;
+  $("#page-label").hidden = !has;
+  $("#ws-export-controls").hidden = !has;
+  if (!has) setDrawer(false);
 }
 
 function showBusy(text) {
@@ -307,7 +314,7 @@ function renderPageList() {
     li.dataset.id = String(p.id);
     li.innerHTML =
       '<div class="page-thumb">' + (p.thumb ? '<img alt="" src="' + p.thumb + '" />' : '<span class="spinner"></span>') + "</div>" +
-      '<div class="page-meta"><span class="page-num">Page ' + (i + 1) + '</span><span class="page-mode">' + (p.mode ? MODE_NAMES[p.mode] : "") + "</span>" +
+      '<div class="page-meta"><span class="page-num">Page ' + (i + 1) + "</span>" +
       '<span class="page-moves">' +
       '<button class="mini-btn" type="button" data-move="-1" aria-label="Move page ' + (i + 1) + ' earlier"' + (i === 0 ? " disabled" : "") + '><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>' +
       '<button class="mini-btn" type="button" data-move="1" aria-label="Move page ' + (i + 1) + ' later"' + (i === state.pages.length - 1 ? " disabled" : "") + '><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>' +
@@ -391,11 +398,9 @@ function renderStage() {
     clean.width = page.clean.width;
     clean.height = page.clean.height;
     clean.getContext("2d").drawImage(page.clean, 0, 0);
-    const src = rotatedSource(page);
     $("#page-info").textContent =
       page.clean.width + " x " + page.clean.height + " px - " + MODE_NAMES[page.mode] +
       (page.autoFound === false ? " - edges not found, adjust corners" : "");
-    void src;
   }
 
   $$("#mode-grid button").forEach((b) => b.setAttribute("aria-checked", String(b.dataset.mode === page.mode)));
@@ -407,6 +412,7 @@ function renderStage() {
   $("#clean-wrap").hidden = adjust;
   $("#adjust-wrap").hidden = !adjust;
   $("#adjust-actions").hidden = !adjust;
+  $("#cleanup-bar").hidden = adjust;
   $$("#view-toggle button").forEach((b) => b.setAttribute("aria-checked", String(b.dataset.view === state.view)));
   if (adjust) renderAdjust(page);
 }
@@ -426,8 +432,8 @@ const origCanvas = $("#orig-canvas");
 function renderAdjust(page) {
   const src = rotatedSource(page);
   const view = $("#stage-view");
-  const maxW = view.clientWidth - 64;
-  const maxH = view.clientHeight - 64;
+  const maxW = Math.max(240, view.clientWidth - 48);
+  const maxH = Math.max(200, view.clientHeight - 48);
   const s = Math.min(maxW / src.width, maxH / src.height, 1);
   const dw = Math.round(src.width * s);
   const dh = Math.round(src.height * s);
@@ -489,7 +495,6 @@ $$(".handle", adjustInner).forEach((h) => {
     $("#loupe").hidden = true;
     showBusy("Straightening page...");
     await nextFrame();
-    page.corners = orderCornersKeep(page.corners);
     await processPage(page);
     hideBusy();
     renderPageList();
@@ -499,11 +504,6 @@ $$(".handle", adjustInner).forEach((h) => {
   h.addEventListener("pointerup", end);
   h.addEventListener("pointercancel", end);
 });
-
-// Keep the user's corner order (tl, tr, br, bl) as dragged; orderCorners is only for detection.
-function orderCornersKeep(corners) {
-  return corners;
-}
 
 function drawLoupe(page, x, y, e) {
   const src = rotatedSource(page);
@@ -558,69 +558,51 @@ window.addEventListener("resize", () => {
   if (page && state.view === "adjust") renderAdjust(page);
 });
 
-/* ------------------------------ page tools ------------------------------ */
+/* ------------------------------ page controls ------------------------------ */
 
-async function rotateSelected(dir) {
+async function rotateCurrent(delta) {
   const page = selectedPage();
   if (!page) return;
-  // Rotating changes the source orientation, so detect corners again.
-  page.rotation = (((page.rotation + dir * 90) % 360) + 360) % 360;
+  page.rotation = (page.rotation + delta + 360) % 360;
   page.corners = null;
-  showBusy("Rotating...");
+  showBusy("Rotating page...");
   await processPage(page);
   hideBusy();
   renderPageList();
   renderStage();
   $("#result").hidden = true;
 }
-$("#btn-rot-left").addEventListener("click", () => rotateSelected(-1));
-$("#btn-rot-right").addEventListener("click", () => rotateSelected(1));
+
+$("#btn-rot-l").addEventListener("click", () => rotateCurrent(-90));
+$("#btn-rot-r").addEventListener("click", () => rotateCurrent(90));
 
 $("#btn-delete").addEventListener("click", () => {
   const page = selectedPage();
   if (!page) return;
-  const i = state.pages.indexOf(page);
-  state.pages.splice(i, 1);
-  state.inputBytes -= page.bytes || 0;
-  const next = state.pages[Math.min(i, state.pages.length - 1)];
-  state.selectedId = next ? next.id : null;
+  const idx = state.pages.indexOf(page);
+  state.pages.splice(idx, 1);
+  state.inputBytes = Math.max(0, state.inputBytes - (page.bytes || 0));
+  state.selectedId = state.pages[Math.min(idx, state.pages.length - 1)]?.id ?? null;
   showEditor();
   renderPageList();
-  renderStage();
+  if (state.selectedId) renderStage();
   updateSummary();
   $("#result").hidden = true;
 });
-
-$("#btn-clear").addEventListener("click", () => {
-  state.pages = [];
-  state.selectedId = null;
-  state.inputBytes = 0;
-  state.view = "clean";
-  state.lastPdf = null;
-  $("#result").hidden = true;
-  showEditor();
-  renderPageList();
-  updateSummary();
-});
-
-/* ------------------------------ modes and settings ------------------------------ */
-
-async function setMode(page, mode) {
-  page.mode = mode;
-  showBusy("Cleaning page...");
-  await nextFrame();
-  page.clean = enhance(page.warped, page.mode, page.strength, state.grayscale);
-  page.thumb = page.clean.toDataURL("image/jpeg", 0.6);
-  hideBusy();
-  renderPageList();
-  if (page.id === state.selectedId) renderStage();
-  $("#result").hidden = true;
-}
 
 $$("#mode-grid button").forEach((b) =>
-  b.addEventListener("click", () => {
+  b.addEventListener("click", async () => {
     const page = selectedPage();
-    if (page) setMode(page, b.dataset.mode);
+    if (!page) return;
+    page.mode = b.dataset.mode;
+    showBusy("Cleaning page...");
+    await nextFrame();
+    page.clean = enhance(page.warped, page.mode, page.strength, state.grayscale);
+    page.thumb = page.clean.toDataURL("image/jpeg", 0.6);
+    hideBusy();
+    renderPageList();
+    renderStage();
+    $("#result").hidden = true;
   })
 );
 
@@ -631,88 +613,73 @@ $("#strength").addEventListener("input", () => {
   page.strength = Number($("#strength").value);
   $("#strength-out").textContent = String(page.strength);
   clearTimeout(strengthTimer);
-  strengthTimer = setTimeout(() => setMode(page, page.mode), 120);
-});
-
-$("#btn-apply-all").addEventListener("click", async () => {
-  const page = selectedPage();
-  if (!page) return;
-  for (const p of state.pages) {
-    p.mode = page.mode;
-    p.strength = page.strength;
-    p.clean = enhance(p.warped, p.mode, p.strength, state.grayscale);
-    p.thumb = p.clean.toDataURL("image/jpeg", 0.6);
-    await nextFrame();
-  }
-  renderPageList();
-  renderStage();
-  toast("All pages now use " + MODE_NAMES[page.mode] + " mode.");
-});
-
-function setSeg(container, attr, value) {
-  $$("button", container).forEach((b) => b.setAttribute("aria-checked", String(b.dataset[attr] === value)));
-}
-
-$$("#quality button").forEach((b) =>
-  b.addEventListener("click", async () => {
-    state.quality = b.dataset.q;
-    setSeg($("#quality"), "q", state.quality);
+  strengthTimer = setTimeout(() => {
+    page.clean = enhance(page.warped, page.mode, page.strength, state.grayscale);
+    page.thumb = page.clean.toDataURL("image/jpeg", 0.6);
+    renderPageList();
+    renderStage();
     $("#result").hidden = true;
-    await updateEstimate();
-  })
-);
-$$("#pagesize button").forEach((b) =>
+  }, 60);
+});
+
+$$("#size-seg button").forEach((b) =>
   b.addEventListener("click", () => {
     state.pageSize = b.dataset.size;
-    setSeg($("#pagesize"), "size", state.pageSize);
+    $$("#size-seg button").forEach((x) => x.setAttribute("aria-checked", String(x === b)));
     $("#result").hidden = true;
   })
 );
+
+$$("#quality-seg button").forEach((b) =>
+  b.addEventListener("click", () => {
+    state.quality = b.dataset.quality;
+    $$("#quality-seg button").forEach((x) => x.setAttribute("aria-checked", String(x === b)));
+    updateSummary();
+    $("#result").hidden = true;
+  })
+);
+
 $("#grayscale").addEventListener("change", async () => {
   state.grayscale = $("#grayscale").checked;
+  if (!state.pages.length) return;
   showBusy("Updating pages...");
-  for (const p of state.pages) {
-    p.clean = enhance(p.warped, p.mode, p.strength, state.grayscale);
-    p.thumb = p.clean.toDataURL("image/jpeg", 0.6);
-    await nextFrame();
-  }
-  hideBusy();
-  renderPageList();
-  renderStage();
+  await reprocessAll();
   $("#result").hidden = true;
 });
 
-/* ------------------------------ summary and export ------------------------------ */
+$("#btn-clear").addEventListener("click", () => {
+  state.pages = [];
+  state.selectedId = null;
+  state.inputBytes = 0;
+  state.lastPdf = null;
+  state.view = "clean";
+  showEditor();
+  renderPageList();
+  updateSummary();
+  $("#result").hidden = true;
+});
 
 function updateSummary() {
   $("#sum-pages").textContent = String(state.pages.length);
   $("#sum-in").textContent = state.pages.length ? formatBytes(state.inputBytes) : "-";
-  updateEstimate();
-}
-
-let estimateToken = 0;
-async function updateEstimate() {
-  const token = ++estimateToken;
   if (!state.pages.length) {
     $("#sum-out").textContent = "-";
     return;
   }
-  $("#sum-out").textContent = "estimating...";
-  try {
-    const { blob } = await makePdf();
-    if (token === estimateToken) $("#sum-out").textContent = "about " + formatBytes(blob.size);
-  } catch {
-    if (token === estimateToken) $("#sum-out").textContent = "-";
-  }
+  const factor = state.quality === "high" ? 0.55 : state.quality === "balanced" ? 0.28 : 0.14;
+  const est = Math.max(40000 * state.pages.length, Math.round(state.inputBytes * factor * (state.grayscale ? 0.72 : 1)));
+  $("#sum-out").textContent = "about " + formatBytes(est);
 }
+
+/* ------------------------------ PDF export ------------------------------ */
 
 function scaledForExport(canvas) {
   const max = QUALITY[state.quality].maxSide;
-  const s = Math.min(1, max / Math.max(canvas.width, canvas.height));
-  if (s === 1) return canvas;
-  const c = makeCanvas(canvas.width * s, canvas.height * s);
+  const longest = Math.max(canvas.width, canvas.height);
+  if (longest <= max) return canvas;
+  const s = max / longest;
+  const c = makeCanvas(Math.round(canvas.width * s), Math.round(canvas.height * s));
   const ctx = c.getContext("2d");
-  ctx.imageSmoothingQuality = "high";
   ctx.fillStyle = "#fff";
   ctx.fillRect(0, 0, c.width, c.height);
   ctx.drawImage(canvas, 0, 0, c.width, c.height);
@@ -777,4 +744,3 @@ window.__folio = { state, detectPage };
 routeFromHash();
 showEditor();
 updateSummary();
-

@@ -3,430 +3,343 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Folio: lecture photos to one clean PDF</title>
-    <meta
-      name="description"
-      content="Folio turns messy phone photos of whiteboards, chalkboards and handwritten notes into one straightened, cleaned and compressed PDF. Runs in your browser, photos never leave your device."
-    />
-    <meta name="theme-color" content="#ffffff" />
+    <title>Folio - Lecture photos to one PDF</title>
+    <meta name="description" content="Straighten angled whiteboard, chalkboard and notebook photos into one clean, compact PDF right in your browser." />
+    <meta name="theme-color" content="#eaeae6" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Folio: lecture photos to one clean PDF" />
-    <meta property="og:description" content="Drop your lecture photos. Folio straightens, cleans and compresses them into one PDF in one step." />
-    <meta property="og:image" content="https://folio.techabdullahi.tech/og-image.png" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
+    <meta property="og:title" content="Folio - Lecture photos to one PDF" />
+    <meta property="og:description" content="Straighten angled whiteboard, chalkboard and notebook photos into one clean, compact PDF right in your browser." />
+    <meta property="og:image" content="./og-image.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Folio: lecture photos to one clean PDF" />
-    <meta name="twitter:description" content="Drop your lecture photos. Folio straightens, cleans and compresses them into one PDF in one step." />
-    <meta name="twitter:image" content="https://folio.techabdullahi.tech/og-image.png" />
-    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
-    <link rel="icon" href="./favicon-32.png" sizes="32x32" type="image/png" />
-    <link rel="apple-touch-icon" href="./apple-touch-icon.png" sizes="180x180" />
+    <meta name="twitter:title" content="Folio - Lecture photos to one PDF" />
+    <meta name="twitter:description" content="Straighten angled whiteboard, chalkboard and notebook photos into one clean, compact PDF." />
+    <meta name="twitter:image" content="./og-image.png" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="64x64" href="./favicon.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
     <link rel="manifest" href="./manifest.webmanifest" />
   </head>
   <body>
-    <a class="skip-link" href="#landing-main">Skip to content</a>
-
-    <!-- ======================= Landing page ======================= -->
-    <div class="landing" id="landing">
-      <header class="lp-header">
-        <div class="lp-wrap lp-header-in">
-          <a class="brand" href="./" data-home aria-label="Folio home">
-            <img src="./favicon.svg" alt="" width="34" height="34" />
+    <div id="landing" class="landing">
+      <header class="site-head">
+        <div class="wrap head-row">
+          <a class="brand" href="#top" data-home aria-label="Folio home">
+            <svg class="brand-mark" viewBox="0 0 28 32" aria-hidden="true">
+              <rect x="3" y="2" width="22" height="28" rx="1.5" fill="#f7f7f4" stroke="#161615" stroke-width="1.6" />
+              <line x1="6.5" y1="8.5" x2="11.5" y2="3.5" stroke="#161615" stroke-width="2" stroke-linecap="round" />
+              <line x1="8" y1="14" x2="20" y2="14" stroke="#161615" stroke-width="1.3" />
+              <line x1="8" y1="18.5" x2="18" y2="18.5" stroke="#4b4b47" stroke-width="1.3" />
+              <rect x="13" y="22" width="8.5" height="4" rx="0.5" fill="#b8291e" />
+            </svg>
             <span class="brand-name">Folio</span>
           </a>
-          <nav class="lp-nav" id="lp-nav" aria-label="Main">
-            <a href="#features">Features</a>
-            <a href="#how">How it works</a>
-            <a href="#faq">FAQ</a>
-            <a class="btn btn-primary lp-nav-cta" href="#tool" data-open-tool>Open Folio</a>
-          </nav>
-          <div class="lp-header-actions">
-            <a class="btn btn-primary lp-open" href="#tool" data-open-tool>Open Folio</a>
-            <button class="lp-menu-btn" id="lp-menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="lp-nav">
-              <svg class="i-menu" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
-              <svg class="i-close" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M6 6l12 12M18 6L6 18" /></svg>
-            </button>
-          </div>
+          <a class="head-link" href="#tool" data-open-tool>Open tool</a>
         </div>
       </header>
 
-      <main id="landing-main">
-        <section class="hero" aria-labelledby="hero-title">
-          <div class="lp-wrap hero-in">
+      <main id="top">
+        <section class="hero">
+          <div class="wrap hero-grid">
             <div class="hero-copy">
-              <p class="hero-kicker"><span class="kicker-box" aria-hidden="true"></span>100% IN YOUR BROWSER</p>
-              <h1 id="hero-title">Messy lecture photos in. One clean PDF out.</h1>
-              <p class="hero-sub">Drop phone photos of whiteboards, chalkboards or handwritten notes. Folio finds each page, straightens the tilt, cleans up the contrast and saves everything as one small PDF.</p>
-              <div class="hero-actions">
-                <a class="btn btn-yellow btn-lg" href="#tool" data-open-tool>
-                  Make a PDF
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" /><path d="M13 6l6 6-6 6" /></svg>
-                </a>
-                <a class="btn btn-ghost btn-lg" href="#tool" data-try-sample>
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
-                  Try sample photos
-                </a>
+              <h1>Lecture photos to one PDF</h1>
+              <p class="hero-lead">Straighten angled whiteboards, chalkboards and notebook pages into one clean handout you can actually read.</p>
+              <div class="hero-action">
+                <button class="btn-stamp" type="button" data-open-tool>Add lecture photos</button>
+                <button class="link-quiet" type="button" data-try-sample>Or try 4 MEE 203 sample photos</button>
               </div>
-              <p class="hero-note">Free - no sign up - photos never uploaded - JPG, PNG and WebP</p>
+              <p class="hero-note">Runs on your phone or laptop. Your photos never leave your device.</p>
             </div>
 
-            <div class="hero-visual" aria-hidden="true">
-              <div class="hv-tab">SHEET 01 / AUTO-CLEANED</div>
-              <div class="hv-sheet">
-                <figure class="hv-panel">
-                  <div class="hv-head">
-                    <span>BEFORE</span>
-                    <span>TILTED PHOTO</span>
+            <div class="hero-artifact" aria-label="Example showing a skewed MEE 203 Thermodynamics whiteboard photo turned into a clean stapled 4-page PDF handout">
+              <figure class="raw-snap">
+                <img src="./samples/mee-203-thermodynamics.jpg" alt="Angled phone photo of MEE 203 Thermodynamics whiteboard in a lecture hall" width="1024" height="768" />
+                <figcaption>Original phone photo</figcaption>
+              </figure>
+
+              <div class="pdf-stack">
+                <div class="stack-sheet sheet-back-2" aria-hidden="true"></div>
+                <div class="stack-sheet sheet-back-1" aria-hidden="true"></div>
+                <div class="stack-sheet sheet-top">
+                  <svg class="steel-staple" viewBox="0 0 46 46" aria-hidden="true">
+                    <line x1="10" y1="30" x2="30" y2="10" stroke="#5b5b57" stroke-width="4.2" stroke-linecap="round" />
+                    <line x1="10.5" y1="29.5" x2="29.5" y2="10.5" stroke="#d9d9d4" stroke-width="1.6" stroke-linecap="round" />
+                    <circle cx="9.5" cy="30.5" r="1.4" fill="#161615" opacity="0.55" />
+                    <circle cx="30.5" cy="9.5" r="1.4" fill="#161615" opacity="0.55" />
+                  </svg>
+
+                  <div class="sheet-mast">
+                    <span class="sheet-course">MEE 203 - Thermodynamics I</span>
+                    <span class="rubber-stamp" aria-label="4 pages A4">4 pages, A4</span>
                   </div>
-                  <img src="./samples/lecture-photo-3-whiteboard.jpg" alt="" width="1500" height="1120" />
-                </figure>
-                <figure class="hv-panel hv-panel-clean">
-                  <div class="hv-head hv-head-clean">
-                    <span>AFTER</span>
-                    <span>PDF PAGE</span>
+
+                  <div class="sheet-body">
+                    <img src="./preview-mee203-clean.jpg" alt="Straightened and cleaned MEE 203 Thermodynamics whiteboard notes" width="1400" height="960" />
                   </div>
-                  <img src="./preview-clean.jpg" alt="" width="1200" height="840" />
-                </figure>
+
+                  <div class="sheet-foot">
+                    <span>Cleaned with Whiteboard mode</span>
+                    <span>Page 1 of 4</span>
+                  </div>
+                </div>
               </div>
-              <div class="hv-meta">
-                <span>A4 / LETTER</span>
-                <span>WHITEBOARD + CHALKBOARD + NOTES</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="strip-section" aria-labelledby="strip-heading">
+          <div class="wrap narrow-col">
+            <h2 id="strip-heading">From back-row photo to clean page</h2>
+            <p class="section-intro">Drop a batch of photos after class. Folio finds each board edge, flattens the perspective and clears out fluorescent glare.</p>
+          </div>
+
+          <div class="wrap">
+            <div class="transform-strip">
+              <figure class="strip-frame">
+                <div class="frame-box">
+                  <img src="./samples/mee-205-chalkboard.jpg" alt="Angled photo of MEE 205 Strength of Materials chalkboard" loading="lazy" width="1024" height="768" />
+                </div>
+                <figcaption><strong>Shoot from any seat.</strong> Angled chalkboards, markers and lined notebooks all work.</figcaption>
+              </figure>
+
+              <figure class="strip-frame">
+                <div class="frame-box frame-crop">
+                  <img src="./samples/mee-205-chalkboard.jpg" alt="Corner crop guides locked onto the chalkboard frame" loading="lazy" width="1024" height="768" />
+                  <svg class="crop-guide" viewBox="0 0 100 75" preserveAspectRatio="none" aria-hidden="true">
+                    <polygon points="10,4 91,11 92,60 9,63" fill="rgba(184, 41, 30, 0.08)" stroke="#b8291e" stroke-width="0.9" />
+                    <circle cx="10" cy="4" r="2.2" fill="#f7f7f4" stroke="#b8291e" stroke-width="1" />
+                    <circle cx="91" cy="11" r="2.2" fill="#f7f7f4" stroke="#b8291e" stroke-width="1" />
+                    <circle cx="92" cy="60" r="2.2" fill="#f7f7f4" stroke="#b8291e" stroke-width="1" />
+                    <circle cx="9" cy="63" r="2.2" fill="#f7f7f4" stroke="#b8291e" stroke-width="1" />
+                  </svg>
+                </div>
+                <figcaption><strong>Edges lock on.</strong> Corners are detected automatically, and you can nudge any corner with a zoom loupe.</figcaption>
+              </figure>
+
+              <figure class="strip-frame">
+                <div class="frame-box frame-clean">
+                  <img src="./preview-mee205-clean.jpg" alt="Cleaned and straightened MEE 205 Strength of Materials handout page" loading="lazy" width="1400" height="960" />
+                </div>
+                <figcaption><strong>Ready to read or print.</strong> Dark chalkboards invert to crisp dark ink on white paper so you save toner.</figcaption>
+              </figure>
+            </div>
+          </div>
+        </section>
+
+        <section class="ledger-section" aria-labelledby="ledger-heading">
+          <div class="wrap narrow-col">
+            <h2 id="ledger-heading">Built for exam week</h2>
+            <dl class="ledger">
+              <div class="ledger-row">
+                <dt>Whiteboards, chalkboards and paper</dt>
+                <dd>Five cleanup modes handle dry-erase markers, dark green lecture-hall chalkboards and ballpoint ink without washing out equations.</dd>
               </div>
-            </div>
-          </div>
-        </section>
-
-        <section class="lp-section" id="features" aria-labelledby="features-title">
-          <div class="lp-wrap">
-            <div class="sec-head">
-              <span class="eyebrow">01 / WHY FOLIO</span>
-              <h2 id="features-title">Skip the crop app, the filter app and the PDF app</h2>
-              <p>One drop does the whole job, and you can still fix any page by hand.</p>
-            </div>
-            <div class="feat-grid">
-              <article class="feat">
-                <div class="feat-top">
-                  <span class="feat-num">01</span>
-                  <div class="feat-icon"><svg viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 0 1 1-1h3" /><path d="M16 4h3a1 1 0 0 1 1 1v3" /><path d="M20 16v3a1 1 0 0 1-1 1h-3" /><path d="M8 20H5a1 1 0 0 1-1-1v-3" /><path d="M8 9l8-1 1 7-8 1z" /></svg></div>
-                </div>
-                <h3>Auto straighten</h3>
-                <p>Folio finds the edges of the page or board and corrects the perspective, so a photo taken from the side comes out square.</p>
-              </article>
-              <article class="feat">
-                <div class="feat-top">
-                  <span class="feat-num">02</span>
-                  <div class="feat-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" /><path d="M12 4v16a8 8 0 0 0 0-16z" fill="currentColor" stroke="none" /></svg></div>
-                </div>
-                <h3>Cleanup modes</h3>
-                <p>Whiteboard, Notes and Chalkboard modes even out shadows and boost contrast. Chalkboard turns chalk on green into dark writing on white.</p>
-              </article>
-              <article class="feat">
-                <div class="feat-top">
-                  <span class="feat-num">03</span>
-                  <div class="feat-icon"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5" /><rect x="13" y="4" width="7" height="7" rx="1.5" /><rect x="4" y="13" width="7" height="7" rx="1.5" /><rect x="13" y="13" width="7" height="7" rx="1.5" /></svg></div>
-                </div>
-                <h3>Many photos, one PDF</h3>
-                <p>Add a whole lecture at once. Drag pages to reorder them, rotate sideways shots and remove pages you do not need.</p>
-              </article>
-              <article class="feat">
-                <div class="feat-top">
-                  <span class="feat-num">04</span>
-                  <div class="feat-icon"><svg viewBox="0 0 24 24"><path d="M12 3v12" /><path d="M7 10l5 5 5-5" /><path d="M4 19h16" /></svg></div>
-                </div>
-                <h3>Small files</h3>
-                <p>Pick High, Balanced or Small file. Clean pages compress well, so the PDF is easy to upload to a class portal or send in a chat.</p>
-              </article>
-              <article class="feat">
-                <div class="feat-top">
-                  <span class="feat-num">05</span>
-                  <div class="feat-icon"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3z" /><path d="M9 12l2 2 4-4" /></svg></div>
-                </div>
-                <h3>Private by design</h3>
-                <p>Your photos are processed in the browser tab. Nothing is uploaded, and there is no account and no watermark.</p>
-              </article>
-              <article class="feat">
-                <div class="feat-top">
-                  <span class="feat-num">06</span>
-                  <div class="feat-icon"><svg viewBox="0 0 24 24"><path d="M12 20h9" /><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z" /></svg></div>
-                </div>
-                <h3>Fix corners by hand</h3>
-                <p>If a page edge is hard to see, open Adjust corners and drag the four handles. The page is straightened again right away.</p>
-              </article>
-            </div>
-          </div>
-        </section>
-
-        <section class="lp-section lp-alt" id="how" aria-labelledby="how-title">
-          <div class="lp-wrap">
-            <div class="sec-head">
-              <span class="eyebrow">02 / HOW IT WORKS</span>
-              <h2 id="how-title">From camera roll to PDF in 3 steps</h2>
-            </div>
-            <ol class="how-list">
-              <li class="how">
-                <span class="how-n">01</span>
-                <div class="how-body">
-                  <h3>Drop your photos</h3>
-                  <p>Drag in photos of the board or your notebook, or pick them from your device. Folio straightens and cleans each one automatically.</p>
-                </div>
-              </li>
-              <li class="how">
-                <span class="how-n">02</span>
-                <div class="how-body">
-                  <h3>Check the pages</h3>
-                  <p>Reorder, rotate or remove pages. Change the cleanup mode or drag the corners if a page needs a fix.</p>
-                </div>
-              </li>
-              <li class="how">
-                <span class="how-n">03</span>
-                <div class="how-body">
-                  <h3>Download one PDF</h3>
-                  <p>Choose the file size and page size, then click Download PDF. You get one file with every page in order.</p>
-                </div>
-              </li>
-            </ol>
-          </div>
-        </section>
-
-        <section class="lp-section" id="faq" aria-labelledby="faq-title">
-          <div class="lp-wrap lp-narrow">
-            <div class="sec-head">
-              <span class="eyebrow">03 / FAQ</span>
-              <h2 id="faq-title">Questions people ask</h2>
-            </div>
-            <div class="faq-list">
-              <details class="faq">
-                <summary>Are my photos uploaded anywhere?<span class="faq-plus" aria-hidden="true"></span></summary>
-                <p>No. Folio is a static website. Your photos are opened, straightened and turned into a PDF inside your browser, and the PDF is saved straight to your device.</p>
-              </details>
-              <details class="faq">
-                <summary>Does it work with chalkboards?<span class="faq-plus" aria-hidden="true"></span></summary>
-                <p>Yes. Folio spots dark boards and uses Chalkboard mode, which turns the chalk into dark writing on a white page. That is easier to read and uses less ink if you print it.</p>
-              </details>
-              <details class="faq">
-                <summary>What if the page edges are not found correctly?<span class="faq-plus" aria-hidden="true"></span></summary>
-                <p>Select the page, click Adjust corners and drag the four round handles to the corners of the page. You can also choose Use full photo to skip straightening.</p>
-              </details>
-              <details class="faq">
-                <summary>Can I put the pages in the right order?<span class="faq-plus" aria-hidden="true"></span></summary>
-                <p>Yes. Drag the page thumbnails in the Pages list, or use the arrow buttons on each thumbnail to move it earlier or later.</p>
-              </details>
-              <details class="faq">
-                <summary>Which photo formats can I use?<span class="faq-plus" aria-hidden="true"></span></summary>
-                <p>JPG, PNG and WebP. Photos from most phones are JPG. If your phone saves HEIC photos, share or export them as JPG first.</p>
-              </details>
-              <details class="faq">
-                <summary>Is Folio free?<span class="faq-plus" aria-hidden="true"></span></summary>
-                <p>Yes. Folio is free to use, with no sign up and no watermark.</p>
-              </details>
-            </div>
-          </div>
-        </section>
-
-        <section class="lp-cta">
-          <div class="lp-wrap">
-            <div class="lp-cta-in">
-              <div class="lp-cta-copy">
-                <span class="lp-cta-tag">READY TO SCAN</span>
-                <h2>Turn today's lecture photos into one clean PDF</h2>
+              <div class="ledger-row">
+                <dt>Small enough for class WhatsApp</dt>
+                <dd>Choose High, Balanced or Small file, or flip on grayscale so a 20-page handout sends fast on mobile data.</dd>
               </div>
-              <a class="btn btn-primary btn-lg" href="#tool" data-open-tool>Open Folio</a>
+              <div class="ledger-row">
+                <dt>Reorder before you bind</dt>
+                <dd>Drag pages along the bottom contact sheet to fix lecture order, rotate sideways shots and name the PDF before saving.</dd>
+              </div>
+              <div class="ledger-row">
+                <dt>Private by default</dt>
+                <dd>Every warp, cleanup pass and PDF build runs locally in your browser. Nothing is uploaded to any server.</dd>
+              </div>
+            </dl>
+          </div>
+        </section>
+
+        <section class="closing-section">
+          <div class="wrap narrow-col closing-inner">
+            <div>
+              <h2>Ready to bind your notes?</h2>
+              <p>Turn this week's lecture photos into one neat PDF in under a minute.</p>
+            </div>
+            <div class="closing-actions">
+              <button class="btn-stamp" type="button" data-open-tool>Open Folio</button>
+              <button class="link-quiet" type="button" data-try-sample>Try sample photos</button>
             </div>
           </div>
         </section>
       </main>
 
-      <footer class="lp-footer">
-        <div class="lp-wrap lp-footer-in">
-          <div class="lp-footer-brand">
-            <a class="brand" href="./" data-home aria-label="Folio home">
-              <img src="./favicon.svg" alt="" width="30" height="30" />
-              <span class="brand-name">Folio</span>
-            </a>
-            <p>Lecture photos to one clean PDF, right in your browser.</p>
-          </div>
-          <div class="lp-footer-links">
-            <a href="#features">Features</a>
-            <a href="#how">How it works</a>
-            <a href="#faq">FAQ</a>
-            <a href="#tool" data-open-tool>Open Folio</a>
-            <a href="https://github.com/Crypto001-ai/folio" rel="noopener">GitHub</a>
-          </div>
-        </div>
-        <div class="lp-wrap lp-footer-bottom">
-          <span>© 2026 Folio. Built by <a href="https://github.com/Crypto001-ai" rel="noopener">Adeniran Abdullahi</a>.</span>
-          <span>Your photos never leave your device.</span>
+      <footer class="site-foot">
+        <div class="wrap foot-row">
+          <span>Folio - lecture photos to one PDF</span>
+          <span>Photos never leave your device.</span>
         </div>
       </footer>
     </div>
 
-    <!-- ======================= Workspace ======================= -->
-    <div class="app-shell" id="app-shell" hidden>
-      <header class="topbar">
-        <a class="brand" href="./" data-home aria-label="Back to the Folio home page" title="Back to the Folio home page">
-          <img src="./favicon.svg" alt="" width="32" height="32" />
-          <span class="brand-name">Folio</span>
-          <span class="brand-tag">Lecture photos to PDF</span>
-        </a>
-        <div class="topbar-right">
-          <span class="pill" title="Photos are processed on your device and never uploaded">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3z" /><path d="M9 12l2 2 4-4" /></svg>
-            <span class="pill-long">100% in your browser - no upload</span><span class="pill-short">On-device</span>
-          </span>
-          <button class="btn btn-ghost btn-sm" id="btn-add-top" type="button" hidden>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
-            Add photos
+    <div id="app-shell" class="app-shell" hidden>
+      <header class="ws-bar">
+        <div class="ws-bar-left">
+          <a class="brand brand-compact" href="#top" data-home aria-label="Back to Folio home">
+            <svg class="brand-mark" viewBox="0 0 28 32" aria-hidden="true">
+              <rect x="3" y="2" width="22" height="28" rx="1.5" fill="#f7f7f4" stroke="#161615" stroke-width="1.6" />
+              <line x1="6.5" y1="8.5" x2="11.5" y2="3.5" stroke="#161615" stroke-width="2" stroke-linecap="round" />
+              <line x1="8" y1="14" x2="20" y2="14" stroke="#161615" stroke-width="1.3" />
+              <line x1="8" y1="18.5" x2="18" y2="18.5" stroke="#4b4b47" stroke-width="1.3" />
+              <rect x="13" y="22" width="8.5" height="4" rx="0.5" fill="#b8291e" />
+            </svg>
+            <span class="brand-name">Folio</span>
+          </a>
+          <span class="ws-page-label" id="page-label" hidden>Page 1 of 1</span>
+          <button class="ws-btn" id="btn-add-top" type="button" hidden>Add photos</button>
+        </div>
+
+        <div class="ws-bar-right" id="ws-export-controls" hidden>
+          <div class="filename-inline">
+            <input type="text" id="filename" value="mee-203-notes" maxlength="80" spellcheck="false" aria-label="PDF file name" />
+            <span>.pdf</span>
+          </div>
+          <button class="ws-btn" id="btn-pdf-settings" type="button" aria-expanded="false" aria-controls="pdf-drawer">PDF settings</button>
+          <button class="btn-stamp btn-stamp-sm" id="btn-export" type="button">
+            <span id="export-label">Download PDF</span>
           </button>
         </div>
       </header>
 
-      <main class="workspace" id="workspace">
-        <!-- Empty state -->
-        <section class="drop" id="drop" aria-labelledby="drop-title">
-          <div class="drop-card" id="drop-card">
-            <div class="drop-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="2" /><circle cx="12" cy="13" r="3.5" /><path d="M8 6l1.5-2h5L16 6" /></svg>
+      <div class="pdf-drawer" id="pdf-drawer" hidden>
+        <div class="pdf-drawer-inner">
+          <div class="drawer-group">
+            <span class="drawer-label">Page size</span>
+            <div class="seg" id="size-seg" role="radiogroup" aria-label="Page size">
+              <button type="button" data-size="a4" aria-checked="true">A4</button>
+              <button type="button" data-size="letter" aria-checked="false">Letter</button>
+              <button type="button" data-size="fit" aria-checked="false">Fit photo</button>
             </div>
-            <h1 id="drop-title">Drop lecture photos here</h1>
-            <p class="drop-sub">Whiteboards, chalkboards or handwritten notes. Folio straightens, cleans and combines them into one PDF in one step.</p>
+          </div>
+
+          <div class="drawer-group">
+            <span class="drawer-label">File size</span>
+            <div class="seg" id="quality-seg" role="radiogroup" aria-label="PDF file size">
+              <button type="button" data-quality="high" aria-checked="false">High</button>
+              <button type="button" data-quality="balanced" aria-checked="true">Balanced</button>
+              <button type="button" data-quality="small" aria-checked="false">Small file</button>
+            </div>
+          </div>
+
+          <div class="drawer-group drawer-check">
+            <label class="check-label"><input type="checkbox" id="grayscale" /> Save in grayscale (smaller file)</label>
+          </div>
+
+          <div class="drawer-group drawer-summary">
+            <span>Pages: <strong id="sum-pages">0</strong></span>
+            <span>Photos: <strong id="sum-in">-</strong></span>
+            <span>PDF: <strong id="sum-out">-</strong></span>
+            <button class="ws-btn ws-btn-danger" id="btn-clear" type="button">Start over</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="result-bar" id="result" hidden role="status">
+        <span id="result-text"></span>
+        <button class="ws-link" id="btn-dismiss-result" type="button">Dismiss</button>
+      </div>
+
+      <main class="ws-main">
+        <section class="drop-view" id="drop">
+          <div class="drop-sheet" id="drop-card">
+            <svg class="steel-staple drop-staple" viewBox="0 0 46 46" aria-hidden="true">
+              <line x1="10" y1="30" x2="30" y2="10" stroke="#5b5b57" stroke-width="4" stroke-linecap="round" />
+              <line x1="10.5" y1="29.5" x2="29.5" y2="10.5" stroke="#d9d9d4" stroke-width="1.5" stroke-linecap="round" />
+            </svg>
+            <h1>Drop lecture photos here</h1>
+            <p class="drop-copy">Add whiteboard, chalkboard or notebook photos in JPG, PNG or WebP. Everything runs locally on your device.</p>
             <div class="drop-actions">
-              <button class="btn btn-primary" id="btn-pick" type="button">Choose photos</button>
-              <button class="btn btn-ghost" id="btn-sample" type="button">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
-                Try sample photos
-              </button>
+              <button class="btn-stamp" id="btn-pick" type="button">Choose photos</button>
+              <button class="link-quiet" id="btn-sample" type="button">Or load 4 MEE 203 sample photos</button>
             </div>
-            <p class="drop-hint">JPG, PNG or WebP - you can add more photos later</p>
           </div>
         </section>
 
-        <!-- Editor -->
-        <section class="editor" id="editor" hidden>
-          <aside class="pages-panel" aria-label="Pages">
-            <div class="panel-head">
-              <h2>Pages <span class="count" id="page-count">0</span></h2>
-              <button class="btn btn-ghost btn-sm" id="btn-add" type="button">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
-                Add
+        <section class="editor-view" id="editor" hidden>
+          <div class="stage-toolbar">
+            <div class="seg" id="view-toggle" role="radiogroup" aria-label="Page view">
+              <button type="button" data-view="clean" aria-checked="true">Clean page</button>
+              <button type="button" data-view="adjust" aria-checked="false">Adjust corners</button>
+            </div>
+
+            <div class="stage-meta" id="page-info"></div>
+
+            <div class="stage-tools">
+              <button class="ws-btn ws-icon-btn" id="btn-rot-l" type="button" title="Rotate left" aria-label="Rotate page left">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8" /><path d="M3 3v5h5" /></svg>
               </button>
+              <button class="ws-btn ws-icon-btn" id="btn-rot-r" type="button" title="Rotate right" aria-label="Rotate page right">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8" /><path d="M21 3v5h-5" /></svg>
+              </button>
+              <button class="ws-btn ws-btn-danger" id="btn-delete" type="button">Remove page</button>
             </div>
-            <ol class="page-list" id="page-list"></ol>
-            <p class="panel-tip">Drag pages to change the order.</p>
-          </aside>
+          </div>
 
-          <section class="stage" aria-label="Page preview">
-            <div class="stage-bar">
-              <div class="seg" id="view-toggle" role="radiogroup" aria-label="Preview">
-                <button type="button" role="radio" data-view="clean" aria-checked="true">Cleaned page</button>
-                <button type="button" role="radio" data-view="adjust" aria-checked="false">Adjust corners</button>
-              </div>
-              <div class="stage-tools">
-                <button class="icon-btn" id="btn-rot-left" type="button" title="Rotate left" aria-label="Rotate left">
-                  <svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 2 7" /><path d="M4 4v6h6" /></svg>
-                </button>
-                <button class="icon-btn" id="btn-rot-right" type="button" title="Rotate right" aria-label="Rotate right">
-                  <svg viewBox="0 0 24 24"><path d="M20 10a8 8 0 1 0-2 7" /><path d="M20 4v6h-6" /></svg>
-                </button>
-                <button class="icon-btn danger" id="btn-delete" type="button" title="Remove page" aria-label="Remove page">
-                  <svg viewBox="0 0 24 24"><path d="M4 7h16" /><path d="M9 7V4h6v3" /><path d="M6 7l1 13h10l1-13" /></svg>
-                </button>
-              </div>
+          <div class="stage-desk" id="stage-view">
+            <div class="stage-busy" id="stage-busy" hidden>
+              <span class="spinner"></span>
+              <span id="busy-text">Straightening page...</span>
             </div>
 
-            <div class="stage-view" id="stage-view">
-              <div class="clean-wrap" id="clean-wrap">
-                <canvas id="clean-canvas" aria-label="Cleaned page preview"></canvas>
-              </div>
-              <div class="adjust-wrap" id="adjust-wrap" hidden>
-                <div class="adjust-inner" id="adjust-inner">
-                  <canvas id="orig-canvas"></canvas>
-                  <svg id="quad-svg" aria-hidden="true"><polygon id="quad-poly" /></svg>
-                  <button class="handle" data-corner="0" type="button" aria-label="Top left corner"></button>
-                  <button class="handle" data-corner="1" type="button" aria-label="Top right corner"></button>
-                  <button class="handle" data-corner="2" type="button" aria-label="Bottom right corner"></button>
-                  <button class="handle" data-corner="3" type="button" aria-label="Bottom left corner"></button>
-                  <div class="loupe" id="loupe" hidden><canvas id="loupe-canvas" width="120" height="120"></canvas></div>
-                </div>
-              </div>
-              <div class="stage-busy" id="stage-busy" hidden><span class="spinner"></span><span id="busy-text">Working...</span></div>
+            <div class="clean-sheet" id="clean-wrap">
+              <canvas id="clean-canvas"></canvas>
             </div>
 
-            <div class="stage-foot" id="stage-foot">
-              <span id="page-label">Page 1</span>
-              <span class="muted" id="page-info"></span>
-              <div class="adjust-actions" id="adjust-actions" hidden>
-                <button class="btn btn-ghost btn-sm" id="btn-redetect" type="button">Find page again</button>
-                <button class="btn btn-ghost btn-sm" id="btn-full" type="button">Use full photo</button>
-                <button class="btn btn-primary btn-sm" id="btn-done-adjust" type="button">Done</button>
+            <div class="adjust-wrap" id="adjust-wrap" hidden>
+              <div class="adjust-inner" id="adjust-inner">
+                <canvas id="orig-canvas"></canvas>
+                <svg id="quad-svg" class="quad-svg" aria-hidden="true">
+                  <polygon id="quad-poly" />
+                </svg>
+                <button class="handle" type="button" data-corner="0" aria-label="Top left corner"></button>
+                <button class="handle" type="button" data-corner="1" aria-label="Top right corner"></button>
+                <button class="handle" type="button" data-corner="2" aria-label="Bottom right corner"></button>
+                <button class="handle" type="button" data-corner="3" aria-label="Bottom left corner"></button>
+                <div class="loupe" id="loupe" hidden><canvas id="loupe-canvas" width="120" height="120"></canvas></div>
               </div>
             </div>
-          </section>
+          </div>
 
-          <aside class="settings" aria-label="PDF settings">
-            <div class="card">
-              <h3>Cleanup for this page</h3>
-              <div class="mode-grid" id="mode-grid" role="radiogroup" aria-label="Cleanup mode">
-                <button type="button" role="radio" data-mode="whiteboard"><b>Whiteboard</b><span>Bright board, marker colours kept</span></button>
-                <button type="button" role="radio" data-mode="notes"><b>Notes</b><span>Pen or pencil on paper</span></button>
-                <button type="button" role="radio" data-mode="chalkboard"><b>Chalkboard</b><span>Chalk becomes dark on white</span></button>
-                <button type="button" role="radio" data-mode="color"><b>Colour</b><span>Light cleanup, photo colours</span></button>
-                <button type="button" role="radio" data-mode="original"><b>Original</b><span>Straighten only</span></button>
-              </div>
-              <label class="range-label" for="strength">Cleanup strength <output id="strength-out">60</output></label>
-              <input type="range" id="strength" min="0" max="100" step="5" value="60" />
-              <button class="btn btn-ghost btn-sm btn-block" id="btn-apply-all" type="button">Use this mode for all pages</button>
+          <div class="adjust-bar" id="adjust-actions" hidden>
+            <span>Drag the four red corners to match the board or page edges.</span>
+            <div class="adjust-bar-btns">
+              <button class="ws-btn" id="btn-redetect" type="button">Find edges again</button>
+              <button class="ws-btn" id="btn-full" type="button">Use full photo</button>
+              <button class="btn-stamp btn-stamp-sm" id="btn-done-adjust" type="button">Done</button>
             </div>
+          </div>
 
-            <div class="card">
-              <h3>PDF settings</h3>
-              <span class="field-label">File size</span>
-              <div class="seg seg-full" id="quality" role="radiogroup" aria-label="File size">
-                <button type="button" role="radio" data-q="high" aria-checked="false">High</button>
-                <button type="button" role="radio" data-q="balanced" aria-checked="true">Balanced</button>
-                <button type="button" role="radio" data-q="small" aria-checked="false">Small file</button>
-              </div>
-              <span class="field-label">Page size</span>
-              <div class="seg seg-full" id="pagesize" role="radiogroup" aria-label="Page size">
-                <button type="button" role="radio" data-size="a4" aria-checked="true">A4</button>
-                <button type="button" role="radio" data-size="letter" aria-checked="false">Letter</button>
-                <button type="button" role="radio" data-size="fit" aria-checked="false">Fit page</button>
-              </div>
-              <label class="check"><input type="checkbox" id="grayscale" /> Save in grayscale (smaller file)</label>
-              <label class="field-label" for="filename">File name</label>
-              <div class="filename"><input type="text" id="filename" value="lecture-notes" maxlength="80" spellcheck="false" /><span>.pdf</span></div>
+          <div class="cleanup-bar" id="cleanup-bar">
+            <div class="cleanup-modes" id="mode-grid" role="radiogroup" aria-label="Cleanup mode">
+              <button type="button" data-mode="whiteboard" aria-checked="false">Whiteboard</button>
+              <button type="button" data-mode="notes" aria-checked="false">Notes</button>
+              <button type="button" data-mode="chalkboard" aria-checked="false">Chalkboard</button>
+              <button type="button" data-mode="color" aria-checked="false">Colour</button>
+              <button type="button" data-mode="original" aria-checked="false">Original</button>
             </div>
+            <label class="strength-control" for="strength">
+              <span>Strength</span>
+              <input type="range" id="strength" min="0" max="100" value="60" />
+              <output id="strength-out">60</output>
+            </label>
+          </div>
 
-            <div class="card summary">
-              <div class="sum-row"><span>Pages</span><b id="sum-pages">0</b></div>
-              <div class="sum-row"><span>Photos added</span><b id="sum-in">-</b></div>
-              <div class="sum-row"><span>PDF size</span><b id="sum-out">-</b></div>
+          <div class="contact-tray" aria-label="Pages in this PDF">
+            <div class="tray-head">
+              <span class="rubber-stamp rubber-stamp-sm"><span id="page-count">0</span> pages</span>
+              <span class="tray-hint">Drag to reorder</span>
             </div>
-
-            <button class="btn btn-primary btn-export" id="btn-export" type="button">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12" /><path d="M7 10l5 5 5-5" /><path d="M4 19h16" /></svg>
-              <span id="export-label">Download PDF</span>
-            </button>
-            <div class="result" id="result" hidden role="status">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>
-              <span id="result-text"></span>
-            </div>
-            <button class="btn btn-ghost btn-sm btn-block" id="btn-clear" type="button">Start over</button>
-          </aside>
+            <ol class="contact-list" id="page-list"></ol>
+            <button class="tray-add" id="btn-add" type="button" aria-label="Add more photos">+ Add</button>
+          </div>
         </section>
       </main>
-
-      <footer class="foot">
-        <span>Folio straightens, cleans and combines lecture photos into one PDF.</span>
-        <span>Photos never leave your device.</span>
-      </footer>
     </div>
 
     <input type="file" id="file-input" accept="image/jpeg,image/png,image/webp,image/*" multiple hidden />
     <div class="toast" id="toast" role="status" hidden></div>
-    <div class="drag-overlay" id="drag-overlay" hidden><div>Drop photos to add them</div></div>
+    <div class="drag-overlay" id="drag-overlay" hidden><div>Drop photos to add them to this handout</div></div>
 
     <script type="module" src="./src/main.js"></script>
   </body>
 </html>
-

@@ -1,13 +1,20 @@
 {
-  "name": "Folio - lecture photos to PDF",
+  "name": "Folio - Lecture photos to one PDF",
   "short_name": "Folio",
-  "description": "Turn lecture photos into one straightened, cleaned and compressed PDF in your browser.",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#ffffff",
+  "background_color": "#eaeae6",
+  "theme_color": "#eaeae6",
   "icons": [
-    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png" }
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
   ]
 }
